@@ -1,6 +1,9 @@
 package com.example.d308smith.UI;
 
+import android.content.Intent;
 import android.os.Bundle;
+import android.view.View;
+import android.widget.Button;
 
 import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
@@ -9,6 +12,7 @@ import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
 import com.example.d308smith.R;
+import com.google.android.material.floatingactionbutton.FloatingActionButton;
 
 public class VacationList extends AppCompatActivity {
 
@@ -22,5 +26,13 @@ public class VacationList extends AppCompatActivity {
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
             return insets;
         });
+        Button button = findViewById(R.id.addButton);
+        button.setOnClickListener(v -> {
+            Intent intent = new Intent(VacationList.this, MainActivity.class);
+            intent.putExtra("test","information sent");
+            startActivity(intent);
+
+        });
+
     }
 }
