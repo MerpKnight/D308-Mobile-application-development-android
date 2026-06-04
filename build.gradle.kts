@@ -2,3 +2,8 @@
 plugins {
     alias(libs.plugins.android.application) apply false
 }
+buildscript {
+    extra.apply {
+        set("roomVersion", "2.8.4")
+    }
+}

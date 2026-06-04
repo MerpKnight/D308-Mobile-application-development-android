@@ -41,10 +41,10 @@ dependencies {
     implementation(libs.constraintlayout)
     implementation(libs.material)
 
-    //room components
-    implementation("androidx.room:room-runtime:2.6.1")
-    annotationProcessor("androidx.room:room-compiler:2.6.1")
-    androidTestImplementation("androidx.room:room-testing:2.6.1")
+// Room components
+    implementation("androidx.room:room-runtime:${rootProject.extra.get("roomVersion")}")
+    annotationProcessor("androidx.room:room-compiler:${rootProject.extra.get("roomVersion")}")
+    androidTestImplementation("androidx.room:room-testing:${rootProject.extra.get("roomVersion")}")
 
     testImplementation(libs.junit)
     androidTestImplementation(libs.espresso.core)

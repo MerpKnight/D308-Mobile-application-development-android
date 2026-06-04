@@ -20,31 +20,29 @@
             android:layout_height="wrap_content"
             android:orientation="vertical">
 
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="50dp"
-                android:text="first" />
+            <EditText
+                android:id="@+id/editTitle"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="Vacation Title" />
 
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="50dp"
-                android:text="second"></TextView>
+            <EditText
+                android:id="@+id/editHotel"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="Hotel or Place Staying" />
 
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="50dp"
-                android:text="third"></TextView>
+            <EditText
+                android:id="@+id/editStartDate"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="Start Date" />
 
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="50dp"
-                android:text="fourth"></TextView>
-
-            <TextView
-
-                android:layout_width="wrap_content"
-                android:layout_height="50dp"
-                android:text="fifth"></TextView>
+            <EditText
+                android:id="@+id/editEndDate"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="End Date" />
 
         </LinearLayout>
     </ScrollView>
