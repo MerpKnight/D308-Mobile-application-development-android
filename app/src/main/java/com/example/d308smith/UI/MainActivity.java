@@ -25,7 +25,7 @@ public class MainActivity extends AppCompatActivity {
             return insets;
         });
 
-        Button button = findViewById(R.id.button);
+        Button button = findViewById(R.id.vacationListButton);
         button.setOnClickListener(v -> {
             Intent intent = new Intent(MainActivity.this, VacationList.class);
             intent.putExtra("test","information sent");

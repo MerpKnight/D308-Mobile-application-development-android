@@ -13,10 +13,13 @@
         android:theme="@style/Theme.D308Smith">
         <activity
             android:name=".UI.VacationDetails"
-            android:exported="false" />
+            android:exported="false"
+            android:parentActivityName=".UI.VacationList"
+            android:label = "Vacation List"/>
         <activity
             android:name=".UI.VacationList"
             android:exported="false"
+            android:parentActivityName=".UI.MainActivity"
             android:label="Vacation List" />
         <activity
             android:name=".UI.MainActivity"
