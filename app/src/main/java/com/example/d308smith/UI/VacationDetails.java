@@ -44,6 +44,13 @@ public class VacationDetails extends AppCompatActivity {
 
         vacationID = getIntent().getIntExtra("vacationID", -1);
 
+        if (vacationID != -1) {
+            editTitle.setText(getIntent().getStringExtra("title"));
+            editHotel.setText(getIntent().getStringExtra("hotel"));
+            editStartDate.setText(getIntent().getStringExtra("startDate"));
+            editEndDate.setText(getIntent().getStringExtra("endDate"));
+        }
+
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {
             Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);

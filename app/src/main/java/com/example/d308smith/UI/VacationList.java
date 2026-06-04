@@ -18,6 +18,14 @@ import com.google.android.material.floatingactionbutton.FloatingActionButton;
 import Entities.Vacations;
 import Repository.Repository;
 
+import androidx.recyclerview.widget.LinearLayoutManager;
+import androidx.recyclerview.widget.RecyclerView;
+
+import java.util.List;
+
+import Entities.Vacations;
+import Repository.Repository;
+
 public class VacationList extends AppCompatActivity {
 
     private Repository repository;
@@ -41,6 +49,29 @@ public class VacationList extends AppCompatActivity {
             Intent intent = new Intent(VacationList.this, VacationDetails.class);
             startActivity(intent);
         });
+        //section B1 --I kept losing this
+        repository = new Repository(getApplication());
+
+        RecyclerView recyclerView = findViewById(R.id.vacationRecyclerView);
+        VacationAdapter adapter = new VacationAdapter(this);
+        recyclerView.setAdapter(adapter);
+        recyclerView.setLayoutManager(new LinearLayoutManager(this));
+
+        List<Vacations> allVacations = repository.getAllVacations();
+        adapter.setVacations(allVacations);
+    }
+    //section B1
+    @Override
+    protected void onResume() {
+        super.onResume();
+
+        RecyclerView recyclerView = findViewById(R.id.vacationRecyclerView);
+        VacationAdapter adapter = new VacationAdapter(this);
+        recyclerView.setAdapter(adapter);
+        recyclerView.setLayoutManager(new LinearLayoutManager(this));
+
+        List<Vacations> allVacations = repository.getAllVacations();
+        adapter.setVacations(allVacations);
     }
 
     @Override
