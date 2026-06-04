@@ -29,7 +29,7 @@ public class VacationList extends AppCompatActivity {
         });
         FloatingActionButton button = findViewById(R.id.addButton);
         button.setOnClickListener(v -> {
-            Intent intent = new Intent(VacationList.this, MainActivity.class);
+            Intent intent = new Intent(VacationList.this, VacationDetails.class);
             intent.putExtra("test", "information sent");
             startActivity(intent);
         });

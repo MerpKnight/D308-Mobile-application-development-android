@@ -12,15 +12,20 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.D308Smith">
         <activity
+            android:name=".UI.ExcursionDetails"
+            android:label="Excursion Details"
+            android:parentActivityName=".UI.VacationDetails"
+            android:exported="false" />
+        <activity
             android:name=".UI.VacationDetails"
             android:exported="false"
-            android:parentActivityName=".UI.VacationList"
-            android:label = "Vacation List"/>
+            android:label="Vacation List"
+            android:parentActivityName=".UI.VacationList" />
         <activity
             android:name=".UI.VacationList"
             android:exported="false"
-            android:parentActivityName=".UI.MainActivity"
-            android:label="Vacation List" />
+            android:label="Vacation List"
+            android:parentActivityName=".UI.MainActivity" />
         <activity
             android:name=".UI.MainActivity"
             android:exported="true"
