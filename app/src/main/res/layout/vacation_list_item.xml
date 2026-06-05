@@ -7,8 +7,8 @@
 
     <TextView
         android:id="@+id/vacationItemText"
-        android:layout_width="wrap_content"
-        android:layout_height="50dp"
+        android:layout_width="409dp"
+        android:layout_height="85dp"
         android:text="TextView"
         android:textAppearance="@style/TextAppearance.AppCompat.Large"
         android:textSize="24sp"

@@ -7,4 +7,16 @@
     <item
         android:id="@+id/vacationdelete"
         android:title="Delete" />
+
+    <item
+        android:id="@+id/vacationstartalert"
+        android:title="Set Start Alert" />
+
+    <item
+        android:id="@+id/vacationendalert"
+        android:title="Set End Alert" />
+
+    <item
+        android:id="@+id/vacationshare"
+        android:title="Share Vacation" />
 </menu>
