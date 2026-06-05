@@ -7,4 +7,24 @@
     android:layout_height="match_parent"
     tools:context=".UI.ExcursionDetails">
 
+    <EditText
+        android:id="@+id/editExcursionTitle"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="24dp"
+        android:layout_marginBottom="32dp"
+        android:hint="Excursion Title"
+        app:layout_constraintBottom_toTopOf="@+id/editExcursionDate"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <EditText
+        android:id="@+id/editExcursionDate"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="24dp"
+        android:hint="Excursion Date"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@+id/editExcursionTitle" />
+
 </androidx.constraintlayout.widget.ConstraintLayout>

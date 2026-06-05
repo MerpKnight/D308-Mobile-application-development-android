@@ -1,19 +1,24 @@
 package Database;
+
 import android.content.Context;
 
 import androidx.room.Database;
 import androidx.room.Room;
 import androidx.room.RoomDatabase;
 
+import DAO.ExcursionDAO;
 import DAO.VacationDAO;
+import Entities.Excursions;
 import Entities.Vacations;
 
-@Database(entities = {Vacations.class}, version = 1, exportSchema = false)
+@Database(entities = {Vacations.class, Excursions.class}, version = 3, exportSchema = false)
 public abstract class VacationDatabaseBuilder extends RoomDatabase {
 
     private static volatile VacationDatabaseBuilder INSTANCE;
 
     public abstract VacationDAO vacationDAO();
+
+    public abstract ExcursionDAO excursionDAO();
 
     public static VacationDatabaseBuilder getDatabase(final Context context) {
         if (INSTANCE == null) {
@@ -24,7 +29,7 @@ public abstract class VacationDatabaseBuilder extends RoomDatabase {
                                     VacationDatabaseBuilder.class,
                                     "vacation_database"
                             )
-                            //saves the hassle of threads later in repository
+                            .fallbackToDestructiveMigration(true)
                             .allowMainThreadQueries()
                             .build();
                 }
