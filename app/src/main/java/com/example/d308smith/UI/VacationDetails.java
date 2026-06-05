@@ -19,6 +19,13 @@ import com.google.android.material.floatingactionbutton.FloatingActionButton;
 import Entities.Vacations;
 import Repository.Repository;
 
+import androidx.recyclerview.widget.LinearLayoutManager;
+import androidx.recyclerview.widget.RecyclerView;
+
+import java.util.List;
+
+import Entities.Excursions;
+
 public class VacationDetails extends AppCompatActivity {
 
     private Repository repository;
@@ -29,6 +36,7 @@ public class VacationDetails extends AppCompatActivity {
     private EditText editEndDate;
 
     private int vacationID;
+    private RecyclerView excursionRecyclerView ;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -52,6 +60,10 @@ public class VacationDetails extends AppCompatActivity {
             editEndDate.setText(getIntent().getStringExtra("endDate"));
         }
 
+        excursionRecyclerView = findViewById(R.id.excursionRecyclerView);
+        excursionRecyclerView.setLayoutManager(new LinearLayoutManager(this));
+        loadAssociatedExcursions();
+
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main), (v, insets) -> {
             Insets systemBars = insets.getInsets(WindowInsetsCompat.Type.systemBars());
             v.setPadding(systemBars.left, systemBars.top, systemBars.right, systemBars.bottom);
@@ -62,8 +74,33 @@ public class VacationDetails extends AppCompatActivity {
         button.setOnClickListener(v -> {
             Intent intent = new Intent(VacationDetails.this, ExcursionDetails.class);
             intent.putExtra("vacationID", vacationID);
+            intent.putExtra("vacationStartDate", editStartDate.getText().toString());
+            intent.putExtra("vacationEndDate", editEndDate.getText().toString());
             startActivity(intent);
         });
+    }
+    //related to seeing excursions
+    private void loadAssociatedExcursions() {
+        List<Excursions> associatedExcursions =
+                repository.getAssociatedExcursions(vacationID);
+
+        ExcursionAdapter adapter = new ExcursionAdapter(
+                this,
+                associatedExcursions,
+                editStartDate.getText().toString(),
+                editEndDate.getText().toString()
+        );
+
+        excursionRecyclerView.setAdapter(adapter);
+    }
+
+    @Override
+    protected void onResume() {
+        super.onResume();
+
+        if (repository != null && vacationID != -1 && excursionRecyclerView != null) {
+            loadAssociatedExcursions();
+        }
     }
 
     @Override
