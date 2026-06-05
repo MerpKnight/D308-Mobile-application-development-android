@@ -5,6 +5,7 @@ import android.os.Bundle;
 import android.view.Menu;
 import android.view.MenuItem;
 import android.widget.EditText;
+import android.widget.Toast;
 
 import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
@@ -60,7 +61,7 @@ public class VacationDetails extends AppCompatActivity {
         FloatingActionButton button = findViewById(R.id.floatingActionButton);
         button.setOnClickListener(v -> {
             Intent intent = new Intent(VacationDetails.this, ExcursionDetails.class);
-            intent.putExtra("test", "information sent");
+            intent.putExtra("vacationID", vacationID);
             startActivity(intent);
         });
     }
@@ -94,18 +95,30 @@ public class VacationDetails extends AppCompatActivity {
         }
 
         if (item.getItemId() == R.id.vacationdelete) {
-            if (vacationID != -1) {
-                Vacations vacation = new Vacations(
-                        editTitle.getText().toString(),
-                        editHotel.getText().toString(),
-                        editStartDate.getText().toString(),
-                        editEndDate.getText().toString()
-                );
 
-                vacation.setVacationID(vacationID);
-                repository.delete(vacation);
+            if (vacationID == -1) {
+                finish();
+                return true;
             }
 
+            if (!repository.getAssociatedExcursions(vacationID).isEmpty()) {
+                Toast.makeText(
+                        VacationDetails.this,
+                        "Cannot delete vacation with associated excursions.",
+                        Toast.LENGTH_LONG
+                ).show();
+                return true;
+            }
+
+            Vacations vacation = new Vacations(
+                    editTitle.getText().toString(),
+                    editHotel.getText().toString(),
+                    editStartDate.getText().toString(),
+                    editEndDate.getText().toString()
+            );
+
+            vacation.setVacationID(vacationID);
+            repository.delete(vacation);
             finish();
             return true;
         }
